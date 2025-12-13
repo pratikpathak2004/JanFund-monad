@@ -1,0 +1,26 @@
+{
+  "name": "janfund",
+  "version": "1.0.0",
+  "description": "Decentralized voting pool for causes on Monad blockchain",
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "compile": "forge build",
+    "extract-abi": "node scripts/extractABI.js",
+    "build-contract": "forge build && npm run extract-abi",
+    "test": "forge test",
+    "test:watch": "forge test --watch",
+    "test:verbose": "forge test -vvv",
+    "deploy": "bash scripts/deploy.sh",
+    "deploy:local": "bash scripts/deploy-local.sh",
+    "deploy:old": "forge script scripts/Deploy.s.sol:DeployScript --rpc-url $MONAD_RPC_URL --broadcast --private-key $PRIVATE_KEY",
+    "anvil": "anvil",
+    "frontend": "cd frontend && npm run dev",
+    "install:all": "npm install && cd frontend && npm install",
+    "install:foundry": "curl -L https://foundry.paradigm.xyz | bash && foundryup"
+  },
+  "dependencies": {
+    "dotenv": "^16.3.1"
+  }
+}
+
+
